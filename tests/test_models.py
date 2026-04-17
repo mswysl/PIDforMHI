@@ -1,4 +1,4 @@
-from pidformhi.models import Competitor, ExtractedPricing, ServicePrice
+from pricing_intelligence_dashboard.models import Competitor, ExtractedPricing, ServicePrice
 
 
 def test_service_price_defaults():

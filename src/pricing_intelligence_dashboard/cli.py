@@ -1,4 +1,4 @@
-"""CLI entry point: `pidformhi run`."""
+"""CLI entry point: `pid run`."""
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
 def _cmd_info(args: argparse.Namespace) -> int:
     _configure_logging(args.verbose)
     settings = Settings.load()
-    print(f"pidformhi {__version__}")
+    print(f"Pricing Intelligence Dashboard {__version__}")
     print(f"  model:         {settings.model}")
     print(f"  db:            {settings.db_path}")
     print(f"  reports:       {settings.reports_dir}")
@@ -44,8 +44,8 @@ def _cmd_info(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="pidformhi",
-        description="Nashville home inspection pricing intelligence pipeline.",
+        prog="pid",
+        description="Pricing Intelligence Dashboard — Nashville home inspection pricing pipeline.",
     )
     p.add_argument("-v", "--verbose", action="store_true")
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")

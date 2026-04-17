@@ -1,4 +1,4 @@
-from pidformhi.agents.fetcher import _discover_pricing_links, _html_to_text
+from pricing_intelligence_dashboard.agents.fetcher import _discover_pricing_links, _html_to_text
 
 
 def test_html_to_text_strips_scripts_and_nav():

@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 
-from pidformhi.agents.tracker import diff_snapshots
-from pidformhi.models import ExtractedPricing, ServicePrice, Snapshot
+from pricing_intelligence_dashboard.agents.tracker import diff_snapshots
+from pricing_intelligence_dashboard.models import ExtractedPricing, ServicePrice, Snapshot
 
 
 def _snap(services, when):

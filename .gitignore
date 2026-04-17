@@ -12,6 +12,7 @@ venv/
 .ruff_cache/
 
 # Runtime state
+data/pid.db
 data/pidformhi.db
 reports/*.pdf
 snapshots/

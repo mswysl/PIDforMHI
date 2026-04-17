@@ -20,7 +20,7 @@ from .db import SnapshotStore
 from .models import Competitor, CompetitorDiff, Snapshot
 
 
-logger = logging.getLogger("pidformhi.pipeline")
+logger = logging.getLogger("pid.pipeline")
 
 
 def load_competitors(seed_path: Path) -> list[Competitor]:

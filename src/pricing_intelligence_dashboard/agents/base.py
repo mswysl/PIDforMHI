@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 
-logger = logging.getLogger("pidformhi")
+logger = logging.getLogger("pid")
 
 
 @dataclass

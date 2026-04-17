@@ -15,7 +15,7 @@ from pypdf import PdfReader
 
 from ..models import Competitor
 
-logger = logging.getLogger("pidformhi.fetcher")
+logger = logging.getLogger("pid.fetcher")
 
 
 PRICING_HINT_KEYWORDS = (

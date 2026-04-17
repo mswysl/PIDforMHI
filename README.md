@@ -1,6 +1,6 @@
-# PIDforMHI
+# Pricing Intelligence Dashboard
 
-**Pricing Intelligence Dashboard for Magnolia Home Inspection.**
+**For Magnolia Home Inspection.**
 
 A lean, agent-driven Python pipeline that pulls competitor pricing from
 ~25 Nashville-area home inspection companies, normalizes it into a
@@ -24,7 +24,7 @@ seed list ─▶ Fetcher ─▶ Extractor (Claude) ─▶ SQLite snapshots ─�
 | `agents/reporter.py`          | ReportLab PDF: exec summary, category benchmarks, changes.    |
 | `db.py`                       | SQLite snapshot store, dedupes by content hash.               |
 | `pipeline.py`                 | Orchestrates the full weekly run.                             |
-| `cli.py`                      | `pidformhi run` entry point.                                  |
+| `cli.py`                      | `pid run` entry point.                                        |
 
 ## Setup
 
@@ -41,35 +41,35 @@ cp .env.example .env
 ## Usage
 
 ```bash
-pidformhi info               # show resolved configuration
-pidformhi run                # full weekly pipeline
-pidformhi run --dry-run      # fetch + extract + report, do not persist snapshots
-pidformhi -v run             # verbose logging
+pid info               # show resolved configuration
+pid run                # full weekly pipeline
+pid run --dry-run      # fetch + extract + report, do not persist snapshots
+pid -v run             # verbose logging
 ```
 
 Outputs land in:
 
-- `data/pidformhi.db` — snapshot history (SQLite)
+- `data/pid.db` — snapshot history (SQLite)
 - `reports/pricing_report_YYYY-MM-DD.pdf` — weekly strategic report
 
 ## Configuration
 
 All knobs live in environment variables (loaded from `.env` at startup):
 
-| Var                      | Default                     | Notes                                |
-| ------------------------ | --------------------------- | ------------------------------------ |
-| `ANTHROPIC_API_KEY`      | —                           | Required.                            |
-| `PIDFORMHI_MODEL`        | `claude-opus-4-7`           | Override only if you have a reason.  |
-| `PIDFORMHI_DB_PATH`      | `data/pidformhi.db`         | SQLite file path.                    |
-| `PIDFORMHI_REPORTS_DIR`  | `reports/`                  | PDF output directory.                |
-| `PIDFORMHI_CONCURRENCY`  | `5`                         | Parallel fetch + extract slots.      |
-| `PIDFORMHI_HTTP_TIMEOUT` | `30`                        | Seconds.                             |
-| `PIDFORMHI_SEED_PATH`    | bundled `competitors_seed.json` | Override to use your own list.   |
+| Var                 | Default                         | Notes                                |
+| ------------------- | ------------------------------- | ------------------------------------ |
+| `ANTHROPIC_API_KEY` | —                               | Required.                            |
+| `PID_MODEL`         | `claude-opus-4-7`               | Override only if you have a reason.  |
+| `PID_DB_PATH`       | `data/pid.db`                   | SQLite file path.                    |
+| `PID_REPORTS_DIR`   | `reports/`                      | PDF output directory.                |
+| `PID_CONCURRENCY`   | `5`                             | Parallel fetch + extract slots.      |
+| `PID_HTTP_TIMEOUT`  | `30`                            | Seconds.                             |
+| `PID_SEED_PATH`     | bundled `competitors_seed.json` | Override to use your own list.       |
 
 ## Editing the competitor list
 
 The seed list lives at
-`src/pidformhi/data/competitors_seed.json`. Each entry:
+`src/pricing_intelligence_dashboard/data/competitors_seed.json`. Each entry:
 
 ```json
 {

@@ -24,7 +24,7 @@ from reportlab.platypus import (
 
 from ..models import CompetitorDiff, ServicePrice, Snapshot
 
-logger = logging.getLogger("pidformhi.reporter")
+logger = logging.getLogger("pid.reporter")
 
 
 def _fmt_price(s: ServicePrice) -> str:

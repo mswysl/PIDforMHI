@@ -1,7 +1,7 @@
 [project]
-name = "pidformhi"
+name = "pricing-intelligence-dashboard"
 version = "0.1.0"
-description = "Pricing Intelligence Dashboard for Magnolia Home Inspection — Nashville competitor pricing pipeline"
+description = "Pricing Intelligence Dashboard — Nashville home inspection competitor pricing pipeline for Magnolia Home Inspection"
 requires-python = ">=3.11"
 dependencies = [
     "anthropic>=0.40.0",
@@ -19,7 +19,7 @@ dev = [
 ]
 
 [project.scripts]
-pidformhi = "pidformhi.cli:main"
+pid = "pricing_intelligence_dashboard.cli:main"
 
 [build-system]
 requires = ["setuptools>=68.0"]
@@ -29,4 +29,4 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools.package-data]
-pidformhi = ["data/*.json"]
+pricing_intelligence_dashboard = ["data/*.json"]

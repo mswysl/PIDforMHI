@@ -6,7 +6,7 @@ import logging
 
 from ..models import CompetitorDiff, ServiceDiff, ServicePrice, Snapshot
 
-logger = logging.getLogger("pidformhi.tracker")
+logger = logging.getLogger("pid.tracker")
 
 
 def _key(s: ServicePrice) -> tuple[str, str, str]:

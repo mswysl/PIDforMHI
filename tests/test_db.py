@@ -1,8 +1,8 @@
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from pidformhi.db import SnapshotStore
-from pidformhi.models import ExtractedPricing, ServicePrice, Snapshot
+from pricing_intelligence_dashboard.db import SnapshotStore
+from pricing_intelligence_dashboard.models import ExtractedPricing, ServicePrice, Snapshot
 
 
 def _make_snap(when, hash_="abc", price=400.0):

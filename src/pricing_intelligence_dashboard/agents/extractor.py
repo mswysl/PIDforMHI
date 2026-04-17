@@ -11,7 +11,7 @@ from anthropic import AsyncAnthropic
 from ..models import Competitor, ExtractedPricing
 from .fetcher import FetchResult
 
-logger = logging.getLogger("pidformhi.extractor")
+logger = logging.getLogger("pid.extractor")
 
 
 EXTRACTION_SYSTEM_PROMPT = """You are a pricing analyst helping a Nashville home
