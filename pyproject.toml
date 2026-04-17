@@ -1,0 +1,32 @@
+[project]
+name = "pricing-intelligence-dashboard"
+version = "0.1.0"
+description = "Pricing Intelligence Dashboard — Nashville home inspection competitor pricing pipeline for Magnolia Home Inspection"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40.0",
+    "httpx>=0.27.0",
+    "beautifulsoup4>=4.12.0",
+    "pypdf>=4.0.0",
+    "pydantic>=2.6.0",
+    "reportlab>=4.1.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+pid = "pricing_intelligence_dashboard.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pricing_intelligence_dashboard = ["data/*.json"]
